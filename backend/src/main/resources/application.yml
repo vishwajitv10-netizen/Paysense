@@ -48,6 +48,7 @@ management:
 app:
   demo:
     initial-balance: ${DEMO_INITIAL_BALANCE:12840.50}
+    topups-enabled: ${DEMO_TOPUPS_ENABLED:true}
   jwt:
     secret: ${APP_JWT_SECRET:local-dev-only-change-this-secret-before-deploy-2025}
     expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}

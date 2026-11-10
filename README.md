@@ -49,7 +49,8 @@ All payloads are JSON. Registration and login are public; the other `/api/**` en
 | `GET` | `/api/dashboard` | Wallet balance and current-month totals |
 | `GET` | `/api/transactions?q=...&page=0&size=20` | Search and paginate transaction history |
 | `GET` | `/api/transactions/{id}` | Read a transaction owned by the caller |
-| `POST` | `/api/transfers` | Simulated wallet transfer with idempotency support |
+| `POST` | `/api/transfers` | Simulated wallet transfer (registered PaySense email optionally credits the recipient) |
+| `POST` | `/api/wallet/topups` | Add simulated sandbox funds (demo flag; not a real deposit) |
 | `POST` | `/api/payments` | Simulated merchant payment |
 | `POST` | `/api/transactions/{id}/refund` | Refund an eligible debit once |
 | `GET`, `POST` | `/api/cards` | List/create masked virtual demo cards |
@@ -83,6 +84,7 @@ Transfer/payment operations validate positive two-decimal amounts, lock the wall
 - `APP_JWT_SECRET` — HMAC signing secret, at least 32 characters; set a unique random value outside local development.
 - `JWT_EXPIRATION_SECONDS` — JWT lifetime (default 3600).
 - `DEMO_INITIAL_BALANCE` — simulated balance credited at registration (default `12840.50`).
+- `DEMO_TOPUPS_ENABLED` — allow sandbox top-ups (default `true`; disable outside local demos).
 - `REDIS_HOST`, `REDIS_PORT` — Redis cache connection.
 - `KAFKA_BOOTSTRAP_SERVERS` — Kafka broker address.
 - `SERVER_PORT` — Spring Boot HTTP port (default 8080).

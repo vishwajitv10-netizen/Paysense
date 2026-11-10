@@ -59,6 +59,7 @@ services:
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:-paysense_dev_only}
       APP_JWT_SECRET: ${APP_JWT_SECRET:-local-compose-only-change-before-deploy-xxxxxxxxxx}
       DEMO_INITIAL_BALANCE: ${DEMO_INITIAL_BALANCE:-12840.50}
+      DEMO_TOPUPS_ENABLED: ${DEMO_TOPUPS_ENABLED:-true}
       REDIS_HOST: redis
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     depends_on:

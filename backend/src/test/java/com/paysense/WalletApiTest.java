@@ -32,5 +32,16 @@ class WalletApiTest {
   mvc.perform(post("/api/transfers").header("Authorization",auth).contentType(MediaType.APPLICATION_JSON).content("{\"recipient\":\"Alex Morgan\",\"amount\":999999.00}"))
     .andExpect(status().isUnprocessableEntity());
  }
+ @Test void registeredRecipientReceivesP2pCredit()throws Exception{
+  String sender="Bearer "+token("sender@example.com");String receiver=token("receiver@example.com");
+  mvc.perform(post("/api/transfers").header("Authorization",sender).header("Idempotency-Key","p2p-transfer-1").contentType(MediaType.APPLICATION_JSON).content("{\"recipient\":\"Receiver\",\"recipientEmail\":\"receiver@example.com\",\"amount\":50.00}"))
+   .andExpect(status().isCreated()).andExpect(jsonPath("$.balance").value(12790.5));
+  mvc.perform(get("/api/dashboard").header("Authorization","Bearer "+receiver)).andExpect(status().isOk()).andExpect(jsonPath("$.balance").value(12890.5));
+ }
+ @Test void securityCheckFlagsCommonScamLanguage()throws Exception{
+  String auth="Bearer "+token("risk@example.com");
+  mvc.perform(post("/api/security/analyze").header("Authorization",auth).contentType(MediaType.APPLICATION_JSON).content("{\"recipient\":\"Unknown caller\",\"upiId\":\"caller@bank\",\"amount\":50.00,\"note\":\"urgent prize collect request\"}"))
+   .andExpect(status().isOk()).andExpect(jsonPath("$.requiresCaution").value(true)).andExpect(jsonPath("$.layerResults.length()").value(7));
+ }
  @Test void protectedEndpointsRejectAnonymousRequests()throws Exception{mvc.perform(get("/api/transactions")).andExpect(status().isUnauthorized());}
 }
