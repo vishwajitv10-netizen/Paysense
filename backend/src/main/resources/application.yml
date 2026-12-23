@@ -46,6 +46,8 @@ management:
       probes:
         enabled: true
 app:
+  admin:
+    emails: ${ADMIN_EMAILS:}
   demo:
     initial-balance: ${DEMO_INITIAL_BALANCE:12840.50}
     topups-enabled: ${DEMO_TOPUPS_ENABLED:true}

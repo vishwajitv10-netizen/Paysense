@@ -12,7 +12,7 @@ public final class ApiModels {
  public record AuthResponse(String accessToken,String tokenType,Instant expiresAt,UserResponse user){}
  public record UserResponse(UUID id,String name,String email,String phone,Instant createdAt){}
  public record TransferRequest(@NotBlank @Size(min=2,max=80) String recipient,@jakarta.validation.constraints.Email @Size(max=254)String recipientEmail,@NotNull @DecimalMin(value="0.01") @Digits(integer=12,fraction=2) BigDecimal amount){}
- public record TransactionResponse(UUID id,String name,String category,String type,BigDecimal amount,String currency,String status,String reference,Instant createdAt){}
+ public record TransactionResponse(UUID id,String name,String category,String type,BigDecimal amount,BigDecimal refundedAmount,String currency,String status,String reference,Instant createdAt){}
  public record DashboardResponse(BigDecimal balance,String currency,BigDecimal monthlyIncome,BigDecimal monthlySpending,long transactionCount){}
  public record TransferResponse(TransactionResponse transaction,BigDecimal balance,String currency){}
  public record PageResponse<T>(java.util.List<T> items,int page,int size,long totalElements,int totalPages){}

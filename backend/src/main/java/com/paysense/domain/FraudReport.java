@@ -15,5 +15,5 @@ public class FraudReport {
  @Column(nullable=false,updatable=false) private Instant createdAt=Instant.now();
  protected FraudReport(){}
  public FraudReport(Customer reporter,String upiId,String scamType,String description){this.reporter=reporter;this.upiId=upiId;this.scamType=scamType;this.description=description;}
- public UUID getId(){return id;}public String getUpiId(){return upiId;}public String getScamType(){return scamType;}public String getDescription(){return description;}public String getStatus(){return status;}public Instant getCreatedAt(){return createdAt;}
+ public UUID getId(){return id;}public String getReporterEmail(){return reporter.getEmail();}public String getUpiId(){return upiId;}public String getScamType(){return scamType;}public String getDescription(){return description;}public String getStatus(){return status;}public Instant getCreatedAt(){return createdAt;}public void resolve(){this.status="RESOLVED";}
 }

@@ -51,6 +51,10 @@ All payloads are JSON. Registration and login are public; the other `/api/**` en
 | `GET` | `/api/transactions/{id}` | Read a transaction owned by the caller |
 | `POST` | `/api/transfers` | Simulated wallet transfer (registered PaySense email optionally credits the recipient) |
 | `POST` | `/api/wallet/topups` | Add simulated sandbox funds (demo flag; not a real deposit) |
+| `GET`, `POST` | `/api/requests` | Create and list payment requests |
+| `POST` | `/api/requests/{id}/pay` | Pay a request to its owner, with wallet/ledger updates |
+| `DELETE` | `/api/requests/{id}` | Cancel a pending request |
+| `POST` | `/api/requests/split` | Split total into cent-balanced requests
 | `POST` | `/api/payments` | Simulated merchant payment |
 | `POST` | `/api/transactions/{id}/refund` | Refund an eligible debit once |
 | `GET`, `POST` | `/api/cards` | List/create masked virtual demo cards |
@@ -59,6 +63,8 @@ All payloads are JSON. Registration and login are public; the other `/api/**` en
 | `GET` | `/api/security/layers` | Risk-check layer descriptions (Redis cached) |
 | `GET` | `/api/security/scam-education/{type}` | Scam education content |
 | `GET`, `POST` | `/api/fraud-reports` | Create/list the caller's fraud reports |
+| `GET` | `/api/admin/overview`, `/api/admin/users`, `/api/admin/fraud-reports` | Administrator console (ADMIN role only) |
+| `PATCH` | `/api/admin/users/{id}/status`, `/api/admin/fraud-reports/{id}/resolve` | Admin review actions |
 | `GET` | `/actuator/health` | Service health |
 
 Example registration and transfer:
@@ -82,6 +88,7 @@ Transfer/payment operations validate positive two-decimal amounts, lock the wall
 
 - `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` — PostgreSQL connection.
 - `APP_JWT_SECRET` — HMAC signing secret, at least 32 characters; set a unique random value outside local development.
+- `ADMIN_EMAILS` — comma-separated provisioned account emails to grant ADMIN at startup. Create the account before setting this value (or provision directly in the database); public registration is blocked for reserved admin addresses.
 - `JWT_EXPIRATION_SECONDS` — JWT lifetime (default 3600).
 - `DEMO_INITIAL_BALANCE` — simulated balance credited at registration (default `12840.50`).
 - `DEMO_TOPUPS_ENABLED` — allow sandbox top-ups (default `true`; disable outside local demos).
